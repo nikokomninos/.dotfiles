@@ -70,6 +70,35 @@
 (setq org-log-done 'time)
 
 
+;; Keep desktop capture destinations and prompts aligned with Bloom.
+(after! org
+  (setq org-capture-templates
+        '(("j" "Journal Entry" entry
+           (file+olp+datetree "~/Documents/org/journal.org")
+           "* %U %?\n")
+          ("t" "Todo" entry
+           (file+olp "~/Documents/org/tasks.org" "Todo")
+           "* TODO %^{Task} :todo:\n%?\n")
+          ("h" "Homework" entry
+           (file+olp "~/Documents/org/tasks.org" "Homework")
+           "* TODO %^{Homework} :homework:\n%?\n")
+          ("n" "Note" entry
+           (file "~/Documents/org/keep.org")
+           "* %^{Title}\n%?\n"
+           :prepend t)
+          ("e" "Event" entry
+           (file+olp "~/Documents/org/calendar.org" "Events")
+           "* %^{Event} :event:\n%?\n")
+          ("p" "Payment" entry
+           (file+olp "~/Documents/org/calendar.org" "Payments")
+           "* %^{Payment} :payment:\n%?\n")
+          ("b" "Birthday" entry
+           (file+olp "~/Documents/org/calendar.org" "Birthdays")
+           "* %^{Person}'s Birthday :birthday:\n%?\n")
+          ("r" "Reminder" entry
+           (file+olp "~/Documents/org/calendar.org" "Reminders")
+           "* %^{Reminder} :reminder:\n%?\n"))))
+
 ;; Custom Keybindings
 
 (map! :leader
@@ -79,3 +108,13 @@
 (map! :leader
       :desc "+format:buffer"
       "b f" #'+format/buffer)
+
+;; Shared budget commands (also loaded by Termux Emacs).
+(after! org
+  (load (expand-file-name "budget-tools/budget.el" org-directory) nil t))
+(map! :leader
+      (:prefix ("B" . "budget")
+       :desc "Open budget" "b" #'nk-budget-open
+       :desc "Spend" "s" #'nk-budget-spend
+       :desc "Add money" "a" #'nk-budget-add
+       :desc "Recalculate" "r" #'nk-budget-recalculate))
