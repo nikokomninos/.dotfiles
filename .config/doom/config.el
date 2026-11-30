@@ -108,13 +108,3 @@
 (map! :leader
       :desc "+format:buffer"
       "b f" #'+format/buffer)
-
-;; Shared budget commands (also loaded by Termux Emacs).
-(after! org
-  (load (expand-file-name "budget-tools/budget.el" org-directory) nil t))
-(map! :leader
-      (:prefix ("B" . "budget")
-       :desc "Open budget" "b" #'nk-budget-open
-       :desc "Spend" "s" #'nk-budget-spend
-       :desc "Add money" "a" #'nk-budget-add
-       :desc "Recalculate" "r" #'nk-budget-recalculate))
